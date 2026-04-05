@@ -1,0 +1,88 @@
+{% extends 'custom_admin_panel/base.html' %}
+{% load custom_admin_tags %}
+
+{% block title %}{{ model_verbose_name_plural }} | Author's Admin Panel{% endblock %}
+{% block page_title %}{{ model_verbose_name_plural }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex gap-4 w-100 me-4">
+        
+    </div>
+    <a href="{% url 'custom_admin:model_add' app_label model_name %}" class="btn btn-primary-custom" style="white-space: nowrap;">
+        <i class="bi bi-plus-lg me-1"></i> Add {{ model_verbose_name }}
+    </a>
+</div>
+
+<div class="table-responsive" style="overflow-x: visible;">
+    <table class="table-custom">
+        <thead>
+            <tr>
+                <th style="width: 40px;"><i class="bi bi-ui-checks"></i></th>
+                {% for field in display_fields %}
+                <th>{{ field.verbose_name|title }}</th>
+                {% endfor %}
+                <th class="text-end" style="padding-right: 30px;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for object in object_list %}
+            <tr>
+                <td>
+                    <div class="form-check m-0">
+                        <input class="form-check-input border-secondary" type="checkbox" value="" style="cursor: pointer;">
+                    </div>
+                </td>
+                {% for field in display_fields %}
+                    <td>
+                        {% with val=object|get_obj_attr:field.name %}
+                            {% if val|is_image and val %}
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <img src="{{ val.url }}" alt="img" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;">
+                                    <span>Image</span>
+                                </div>
+                            {% elif val|is_boolean %}
+                                {% if val %}
+                                    <span class="badge-success">Active</span>
+                                {% else %}
+                                    <span class="badge-danger">Inactive</span>
+                                {% endif %}
+                            {% else %}
+                                {{ val|truncatewords:6 }}
+                            {% endif %}
+                        {% endwith %}
+                    </td>
+                {% endfor %}
+                <td class="text-end" style="padding-right: 30px;">
+                    <a href="{% url 'custom_admin:model_change' app_label model_name object.pk %}" class="text-muted text-decoration-none me-2" title="Edit">
+                        <i class="bi bi-pencil-square fs-5"></i>
+                    </a>
+                    <a href="{% url 'custom_admin:model_delete' app_label model_name object.pk %}" class="text-danger text-decoration-none" title="Delete">
+                        <i class="bi bi-trash fs-5"></i>
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="100%" class="text-center py-5 text-muted bg-white" style="border-radius: 12px;">No {{ model_verbose_name_plural|lower }} found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Pagination -->
+{% if is_paginated %}
+<nav aria-label="Page navigation" class="mt-4">
+    <ul class="pagination border-0 justify-content-center">
+        {% if page_obj.has_previous %}
+        <li class="page-item"><a class="page-link text-dark border-0 rounded mx-1 shadow-sm" href="?page={{ page_obj.previous_page_number }}">Previous</a></li>
+        {% endif %}
+        <li class="page-item disabled"><a class="page-link text-muted border-0 bg-transparent mx-1" href="#">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</a></li>
+        {% if page_obj.has_next %}
+        <li class="page-item"><a class="page-link text-dark border-0 rounded mx-1 shadow-sm" href="?page={{ page_obj.next_page_number }}">Next</a></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}

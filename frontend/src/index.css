@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue";
+}
+
+/* Default body styles (used for dark mode) */
+body {
+  background-image: url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=2000&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-color: #0b0b0b;
+  background-blend-mode: overlay;
+}
+
+/* Light mode body */
+.light-mode body {
+  background-image: url('https://images.unsplash.com/photo-1594909122845-11baa439b7bf?q=80&w=2000&auto=format&fit=crop');
+  background-color: var(--color-gray-50);
+  background-blend-mode: soft-light;
+}
+
+/* Dark mode body - keep dark background */
+.dark-mode body {
+  background-image: url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=2000&auto=format&fit=crop');
+  background-color: #0b0b0b;
+  background-blend-mode: overlay;
+}
+
+/* Light mode color overrides */
+:root.light-mode {
+  --color-gray-950: #f9fafb;
+  --color-gray-900: #f3f4f6;
+  --color-gray-800: #e5e7eb;
+  --color-gray-700: #d1d5db;
+  --color-gray-600: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-400: #4b5563;
+  --color-gray-300: #374151;
+  --color-gray-200: #1f2937;
+  --color-gray-100: #111827;
+  --color-gray-50: #030712;
+
+  --color-neutral-900: #f5f5f5;
+
+  --color-white: #111827;
+  --color-black: #ffffff;
+}
+
+/* Dark mode color overrides - warm neutral grays, no blue tones */
+:root.dark-mode {
+  --color-gray-950: #0b0b0b;
+  --color-gray-900: #171717;
+  --color-gray-800: #292929;
+  --color-gray-700: #3d3d3d;
+  --color-gray-600: #525252;
+  --color-gray-500: #6b6b6b;
+  --color-gray-400: #858585;
+  --color-gray-300: #a0a0a0;
+  --color-gray-200: #bababa;
+  --color-gray-100: #d5d5d5;
+  --color-gray-50: #f0f0f0;
+
+  --color-neutral-900: #171717;
+
+  --color-white: #ffffff;
+  --color-black: #000000;
+}
+
+:root.light-mode .preserve-dark {
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  --color-gray-950: #030712;
+  
+  --color-white: #ffffff;
+  --color-black: #000000;
+}
+
+/* Text shadow utilities for text over images */
+.text-shadow {
+  text-shadow: 
+    0 0 1px rgba(0, 0, 0, 0.8),
+    0 0 3px rgba(0, 0, 0, 0.6),
+    0 1px 4px rgba(0, 0, 0, 0.5),
+    0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.text-shadow-light {
+  text-shadow: 
+    0 0 1px rgba(255, 255, 255, 0.9),
+    0 0 3px rgba(255, 255, 255, 0.6),
+    0 1px 4px rgba(255, 255, 255, 0.5),
+    0 2px 6px rgba(255, 255, 255, 0.3);
+}
+
+/* Dual shadow - works on both light and dark backgrounds */
+.text-shadow-dual {
+  text-shadow: 
+    0 0 2px rgba(0, 0, 0, 0.7),
+    0 0 4px rgba(0, 0, 0, 0.5),
+    0 1px 6px rgba(0, 0, 0, 0.4),
+    0 0 1px rgba(255, 255, 255, 0.3);
+}
+
+/* Strong shadow for important text over images */
+.text-shadow-strong {
+  text-shadow: 
+    0 0 2px rgba(0, 0, 0, 0.9),
+    0 1px 3px rgba(0, 0, 0, 0.8),
+    0 2px 5px rgba(0, 0, 0, 0.6),
+    0 4px 10px rgba(0, 0, 0, 0.4);
+}
